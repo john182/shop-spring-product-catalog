@@ -1,4 +1,4 @@
-package com.shop.product.catalog.domain.model;
+package com.shop.product.catalog.domain.model.category;
 
 import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
@@ -31,6 +31,7 @@ public class Category {
     private OffsetDateTime updatedAt;
 
     public Category(String name, Boolean enabled) {
+        this.id = UUID.randomUUID();
         this.setName(name);
         this.setEnabled(enabled);
         this.createdAt = OffsetDateTime.now();

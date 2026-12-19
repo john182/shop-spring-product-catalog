@@ -1,7 +1,7 @@
 package com.shop.product.catalog.presentation;
 
 
-import com.shop.product.catalog.application.product.ResourceNotFoundException;
+import com.shop.product.catalog.application.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;

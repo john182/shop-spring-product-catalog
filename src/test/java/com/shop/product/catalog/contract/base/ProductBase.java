@@ -1,6 +1,6 @@
 package com.shop.product.catalog.contract.base;
 
-import com.shop.product.catalog.application.product.ResourceNotFoundException;
+import com.shop.product.catalog.application.ResourceNotFoundException;
 import com.shop.product.catalog.application.product.management.ProductInput;
 import com.shop.product.catalog.application.product.management.ProductManagementApplicationService;
 import com.shop.product.catalog.application.product.query.PageModel;

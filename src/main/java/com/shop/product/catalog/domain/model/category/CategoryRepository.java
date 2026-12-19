@@ -1,4 +1,4 @@
-package com.shop.product.catalog.domain.model;
+package com.shop.product.catalog.domain.model.category;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
