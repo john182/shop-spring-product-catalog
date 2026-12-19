@@ -8,7 +8,8 @@ spring:
         jwt:
           issuer-uri: http://shop-authorization-server:8081
           #jwk-set-uri: http://127.0.0.1:8081/oauth2/jwks
-
+  mongodb:
+    uri: mongodb://root:algashop@localhost:27017/product_catalog?authSource=admin
 
 eureka:
   client:

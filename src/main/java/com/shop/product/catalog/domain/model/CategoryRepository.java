@@ -1,0 +1,8 @@
+package com.shop.product.catalog.domain.model;
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.UUID;
+
+public interface CategoryRepository extends MongoRepository<Category, UUID> {
+}
