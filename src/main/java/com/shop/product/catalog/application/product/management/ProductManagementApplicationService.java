@@ -2,6 +2,7 @@ package com.shop.product.catalog.application.product.management;
 
 import com.shop.product.catalog.application.ResourceNotFoundException;
 import com.shop.product.catalog.domain.model.category.Category;
+import com.shop.product.catalog.domain.model.category.CategoryNotFoundException;
 import com.shop.product.catalog.domain.model.category.CategoryRepository;
 import com.shop.product.catalog.domain.model.product.Product;
 import com.shop.product.catalog.domain.model.product.ProductRepository;
@@ -37,7 +38,7 @@ public class ProductManagementApplicationService {
     }
 
     private Category findCategory(@NotNull UUID categoryId) {
-        return categoryRepository.findById(categoryId).orElseThrow(ResourceNotFoundException::new);
+        return categoryRepository.findById(categoryId).orElseThrow(()-> new CategoryNotFoundException(categoryId));
     }
 
     public void update(UUID productId, ProductInput input) {

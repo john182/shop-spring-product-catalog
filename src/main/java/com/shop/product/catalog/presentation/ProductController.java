@@ -5,6 +5,7 @@ import com.shop.product.catalog.application.product.management.ProductManagement
 import com.shop.product.catalog.application.product.query.PageModel;
 import com.shop.product.catalog.application.product.query.ProductDetailOutput;
 import com.shop.product.catalog.application.product.query.ProductQueryService;
+import com.shop.product.catalog.domain.model.category.CategoryNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,21 +24,18 @@ public class ProductController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ProductDetailOutput create(@RequestBody @Valid ProductInput input) {
-        UUID productId = productManagementApplicationService.create(input);
+        UUID productId;
+        try {
+            productId = productManagementApplicationService.create(input);
+        } catch (CategoryNotFoundException e) {
+            throw new UnprocessableContentException(e.getMessage(), e);
+        }
         return productQueryService.findById(productId);
     }
 
     @GetMapping("/{productId}")
     public ProductDetailOutput findById(@PathVariable UUID productId) {
         return productQueryService.findById(productId);
-    }
-
-    @GetMapping
-    public PageModel<ProductDetailOutput> filter(
-            @RequestParam(name = "size", required = false) Integer size,
-            @RequestParam(name = "number", required = false) Integer number
-    ) {
-        return productQueryService.filter(size, number);
     }
 
     @PutMapping("/{productId}")
@@ -51,6 +49,14 @@ public class ProductController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable UUID productId) {
         productManagementApplicationService.disable(productId);
+    }
+
+    @GetMapping
+    public PageModel<ProductDetailOutput> filter(
+            @RequestParam(name = "size", required = false) Integer size,
+            @RequestParam(name = "number", required = false) Integer number
+    ) {
+        return productQueryService.filter(size, number);
     }
 
 }
