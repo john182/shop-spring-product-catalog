@@ -1,10 +1,11 @@
 package com.shop.product.catalog.presentation;
 
+import com.shop.product.catalog.application.PageModel;
 import com.shop.product.catalog.application.product.management.ProductInput;
 import com.shop.product.catalog.application.product.management.ProductManagementApplicationService;
-import com.shop.product.catalog.application.product.query.PageModel;
 import com.shop.product.catalog.application.product.query.ProductDetailOutput;
 import com.shop.product.catalog.application.product.query.ProductQueryService;
+import com.shop.product.catalog.application.product.query.ProductSummaryOutput;
 import com.shop.product.catalog.domain.model.category.CategoryNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -58,7 +59,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public PageModel<ProductDetailOutput> filter(
+    public PageModel<ProductSummaryOutput> filter(
             @RequestParam(name = "size", required = false) Integer size,
             @RequestParam(name = "number", required = false) Integer number
     ) {
